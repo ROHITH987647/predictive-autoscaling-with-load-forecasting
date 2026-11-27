@@ -1,0 +1,68 @@
+{
+  "provenance": "paper_reference_simulated",
+  "warning": "These values are the simulated/literature-calibrated values reported in the supplied paper, not measured cluster results.",
+  "slo_by_pattern": [
+    {
+      "profile": "Steady",
+      "hpa": 97.8,
+      "predictive": 98.3,
+      "delta_pp": 0.5
+    },
+    {
+      "profile": "Daily cyclical",
+      "hpa": 94.1,
+      "predictive": 97.6,
+      "delta_pp": 3.5
+    },
+    {
+      "profile": "Weekly seasonal",
+      "hpa": 93.5,
+      "predictive": 97.1,
+      "delta_pp": 3.6
+    },
+    {
+      "profile": "Sudden burst",
+      "hpa": 78.4,
+      "predictive": 89.6,
+      "delta_pp": 11.2
+    },
+    {
+      "profile": "Chaotic",
+      "hpa": 81.2,
+      "predictive": 88.0,
+      "delta_pp": 6.8
+    }
+  ],
+  "model_tradeoff": [
+    {
+      "model": "Reactive HPA",
+      "cost_reduction_percent": 0.0,
+      "overprovision_reduction_percent": 0.0,
+      "forecast_accuracy_percent": null
+    },
+    {
+      "model": "ARIMA-based predictive",
+      "cost_reduction_percent": 9.5,
+      "overprovision_reduction_percent": 12.0,
+      "forecast_accuracy_percent": 84.3
+    },
+    {
+      "model": "Prophet-based predictive",
+      "cost_reduction_percent": 14.2,
+      "overprovision_reduction_percent": 19.4,
+      "forecast_accuracy_percent": 88.7
+    },
+    {
+      "model": "LSTM-based predictive",
+      "cost_reduction_percent": 18.6,
+      "overprovision_reduction_percent": 23.8,
+      "forecast_accuracy_percent": 91.5
+    }
+  ],
+  "headline": {
+    "sudden_burst_slo_uplift_pp": 11.2,
+    "max_overprovision_reduction_percent": 23.8,
+    "max_cost_reduction_percent": 18.6,
+    "max_forecast_accuracy_percent": 91.5
+  }
+}

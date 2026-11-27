@@ -1,0 +1,63 @@
+{
+  "title": "Predictive Autoscaling Research Console",
+  "uid": "predictive-autoscaling-final",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Request Rate vs Forecast",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "sum(rate(workload_http_requests_total{path=\"/work\"}[30s]))", "legendFormat": "actual request rate"},
+        {"expr": "max(predictive_forecast_request_rate)", "legendFormat": "forecast request rate"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Available Replicas",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "kube_deployment_status_replicas_available{namespace=\"predictive-autoscaling\",deployment=\"workload-api\"}", "legendFormat": "replicas"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "P95 / P99 Request Latency",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [
+        {"expr": "histogram_quantile(0.95,sum(rate(workload_http_request_duration_seconds_bucket{path=\"/work\"}[30s])) by (le))", "legendFormat": "p95"},
+        {"expr": "histogram_quantile(0.99,sum(rate(workload_http_request_duration_seconds_bucket{path=\"/work\"}[30s])) by (le))", "legendFormat": "p99"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Forecast Uncertainty / Bias",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [
+        {"expr": "max(predictive_forecast_error_estimate)", "legendFormat": "uncertainty"},
+        {"expr": "max(predictive_forecast_bias)", "legendFormat": "fault bias"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Forecast Clock Active",
+      "gridPos": {"h": 5, "w": 8, "x": 0, "y": 16},
+      "targets": [{"expr": "max(predictive_forecast_active)", "legendFormat": "active"}]
+    },
+    {
+      "type": "stat",
+      "title": "Current Forecast RPS",
+      "gridPos": {"h": 5, "w": 8, "x": 8, "y": 16},
+      "targets": [{"expr": "max(predictive_forecast_request_rate)", "legendFormat": "forecast"}]
+    },
+    {
+      "type": "stat",
+      "title": "In-Flight Requests",
+      "gridPos": {"h": 5, "w": 8, "x": 16, "y": 16},
+      "targets": [{"expr": "sum(workload_inflight_requests)", "legendFormat": "inflight"}]
+    }
+  ]
+}

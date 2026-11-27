@@ -1,0 +1,44 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+results/raw/*
+!results/raw/.gitkeep
+results/processed/*
+!results/processed/.gitkeep
+models/*.keras
+models/prophet_forecast.csv
+models/lstm_forecast.csv
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Large Docker archives
+*.tar
+
+# Operating system files
+.DS_Store
+desktop.ini
+
+# Experiment outputs
+results/raw/*
+!results/raw/.gitkeep
+results/processed/*
+!results/processed/.gitkeep
+
+# Trained models
+models/*.keras
+models/prophet_forecast.csv
+models/lstm_forecast.csv
+

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Predictive Elasticity Lab</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PE</div>
+        <div><strong>Predictive Elasticity</strong><span>Research Console</span></div>
+      </div>
+      <div id="sourceBadge" class="source-badge">Loading provenance…</div>
+      <nav class="nav">
+        <button class="nav-item active" data-section="overview"><span>◈</span> Overview</button>
+        <button class="nav-item" data-section="telemetry"><span>⌁</span> Live Telemetry</button>
+        <button class="nav-item" data-section="experiments"><span>▦</span> Experiments</button>
+        <button class="nav-item" data-section="models"><span>⌘</span> Forecast Models</button>
+        <button class="nav-item" data-section="faults"><span>⚡</span> Fault Campaign</button>
+        <button class="nav-item" data-section="architecture"><span>◇</span> Architecture</button>
+        <button class="nav-item" data-section="evidence"><span>☷</span> Evidence</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="dot"></span>
+        <div><strong>KEDA + Kubernetes</strong><small>Prophet · LSTM · HPA</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">CLOUD-NATIVE AUTOSCALING RESEARCH</p><h1 id="pageTitle">Experiment Overview</h1></div>
+        <div class="cluster-chip" id="clusterChip"><span class="pulse"></span><span>Checking cluster…</span></div>
+      </header>
+
+      <section id="overview" class="section active-section">
+        <div class="hero-card">
+          <div>
+            <span class="hero-kicker">FORECAST-DRIVEN KUBERNETES ELASTICITY</span>
+            <h2>Scale before the spike arrives.</h2>
+            <p>Controlled comparison of a reactive CPU-based HPA and a forecast-driven KEDA control path under the same frozen workload envelope.</p>
+          </div>
+          <div class="hero-signal">
+            <div class="signal-ring"><span id="heroMetric">+11.2</span><small>pp</small></div>
+            <p>Sudden-burst SLO uplift<br><em id="heroSource">paper reference</em></p>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-icon cyan">SLO</div><p>Primary SLO result</p><strong id="metricSlo">11.2 pp</strong><small id="metricSloSub">burst uplift</small></article>
+          <article class="metric-card"><div class="metric-icon violet">CPU</div><p>Over-provision reduction</p><strong id="metricOver">23.8%</strong><small>resource efficiency</small></article>
+          <article class="metric-card"><div class="metric-icon green">$</div><p>Cost reduction</p><strong id="metricCost">18.6%</strong><small>per successful transaction</small></article>
+          <article class="metric-card"><div class="metric-icon amber">ML</div><p>Forecast accuracy</p><strong id="metricForecast">91.5%</strong><small>paper reference maximum</small></article>
+        </div>
+
+        <div class="grid two-one">
+          <article class="panel">
+            <div class="panel-head"><div><span class="panel-kicker">WORKLOAD ARCHETYPES</span><h3>SLO adherence: HPA vs predictive</h3></div><span class="legend"><i class="l-hpa"></i>HPA <i class="l-pred"></i>Predictive</span></div>
+            <canvas id="sloChart" height="260"></canvas>
+          </article>
+          <article class="panel status-panel">
+            <div class="panel-head"><div><span class="panel-kicker">RESEARCH STATE</span><h3>Evidence provenance</h3></div></div>
+            <div class="provenance-box" id="provenanceBox"></div>
+            <div class="mini-status"><span>Measured experiment runs</span><strong id="runCount">0</strong></div>
+            <div class="mini-status"><span>Fault scenarios complete</span><strong id="faultCount">0 / 5</strong></div>
+            <div class="mini-status"><span>Controller isolation</span><strong class="good">Enforced</strong></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head"><div><span class="panel-kicker">MODEL TRADE-OFF</span><h3>Cost and over-provisioning reduction</h3></div><span class="muted">Bubble labels show forecast accuracy when available</span></div>
+          <canvas id="tradeoffChart" height="250"></canvas>
+        </article>
+      </section>
+
+      <section id="telemetry" class="section">
+        <div class="section-intro"><div><span class="panel-kicker">CONTROL LOOP</span><h2>Telemetry & scaling timeline</h2><p>The dashboard uses measured Prometheus evidence when available; otherwise the preview is explicitly paper-reference simulated data.</p></div></div>
+        <div class="grid two">
+          <article class="panel"><div class="panel-head"><h3>Request rate vs forecast</h3><span id="telemetrySource" class="tag">source</span></div><canvas id="requestChart" height="260"></canvas></article>
+          <article class="panel"><div class="panel-head"><h3>Replica response</h3><span class="legend"><i class="l-hpa"></i>HPA <i class="l-pred"></i>Predictive</span></div><canvas id="replicaChart" height="260"></canvas></article>
+        </div>
+        <article class="panel"><div class="panel-head"><h3>P95 latency response</h3><span class="threshold">SLO target 0.50 s</span></div><canvas id="latencyChart" height="260"></canvas></article>
+      </section>
+
+      <section id="experiments" class="section">
+        <div class="section-intro"><div><span class="panel-kicker">CONTROLLED TRIALS</span><h2>Measured experiment runs</h2><p>Each row is produced by <code>scripts/run_trial.py</code> from a frozen workload trace and captured Prometheus/client evidence.</p></div></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Trial</th><th>Profile</th><th>Mode</th><th>SLO</th><th>P95</th><th>Error</th><th>Replica h</th><th>Cost / tx</th><th>Forecast MAPE</th></tr></thead><tbody id="experimentRows"></tbody></table></div><div id="experimentEmpty" class="empty-state">No measured trials yet. Run an HPA and predictive trial to populate this view.</div></article>
+      </section>
+
+      <section id="models" class="section">
+        <div class="section-intro"><div><span class="panel-kicker">FORECASTING LAYER</span><h2>Forecast model evaluation</h2><p>Prophet captures structured trend/seasonality while LSTM targets nonlinear temporal dependencies. ARIMA appears only as the paper's reference comparison.</p></div></div>
+        <div id="modelCards" class="metric-grid model-grid"></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Model</th><th>Cost reduction</th><th>Over-provision reduction</th><th>Forecast accuracy / MAPE</th><th>Data source</th></tr></thead><tbody id="modelRows"></tbody></table></div></article>
+      </section>
+
+      <section id="faults" class="section">
+        <div class="section-intro"><div><span class="panel-kicker">NEGATIVE TESTS</span><h2>Five-scenario fault campaign</h2><p>Faults are intentionally scoped to the isolated research namespace. PASS/HOLD/FAIL is written with observations and recovery evidence.</p></div><div class="score-pill"><strong id="recoveryRate">—</strong><span>recovery rate</span></div></div>
+        <div id="faultGrid" class="fault-grid"></div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="section-intro"><div><span class="panel-kicker">SYSTEM DESIGN</span><h2>Closed-loop predictive autoscaling</h2><p>The rebuild preserves the paper's reactive baseline and predictive path while making the experiment clock, forecast metric, controller isolation, and evidence layer explicit.</p></div></div>
+        <article class="panel arch-panel">
+          <div class="arch-lanes">
+            <div class="lane"><span class="lane-label">Traffic</span><div class="node accent">Frozen workload trace<small>5 paper archetypes</small></div><div class="arrow">→</div><div class="node">FastAPI workload<small>/work + /metrics</small></div></div>
+            <div class="lane"><span class="lane-label">Observe</span><div class="node cyan-node">Prometheus<small>5 s telemetry</small></div><div class="arrow split">↙ ↘</div><div class="node">Reactive signal<small>CPU utilization</small></div><div class="node violet-node">Forecast schedule<small>Prophet / LSTM</small></div></div>
+            <div class="lane"><span class="lane-label">Control</span><div class="node">HPA baseline<small>reactive</small></div><div class="node violet-node">KEDA ScaledObject<small>forecast metric</small></div></div>
+            <div class="lane"><span class="lane-label">Act</span><div class="node wide green-node">Kubernetes Deployment<small>2–10 replicas · identical resource envelope</small></div></div>
+            <div class="lane"><span class="lane-label">Evaluate</span><div class="node wide amber-node">KPI & evidence engine<small>SLO · cost/tx · over-provision · forecast · recovery · errors</small></div></div>
+          </div>
+        </article>
+        <div class="grid two">
+          <article class="panel"><h3>Controlled-comparison guarantees</h3><ul class="check-list"><li>Identical frozen workload trace</li><li>Same Deployment image and resource requests</li><li>HPA and KEDA never control the Deployment simultaneously</li><li>Forecast clock reset at predictive trial start</li><li>Raw evidence retained before KPI aggregation</li></ul></article>
+          <article class="panel"><h3>Paper-aligned faults</h3><ul class="check-list"><li>FS-1 under-forecast / under-provision</li><li>FS-2 scaling lag and cold-start pressure</li><li>FS-3 out-of-distribution synthetic load</li><li>FS-4 control/dependency path outage</li><li>FS-5 configuration drift and restore</li></ul></article>
+        </div>
+      </section>
+
+      <section id="evidence" class="section">
+        <div class="section-intro"><div><span class="panel-kicker">REPRODUCIBILITY</span><h2>Evidence inventory</h2><p>Reference previews and measured artifacts are kept separate. Use measured raw + processed files when replacing simulated values in the paper.</p></div></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Artifact</th><th>Type</th><th>Size</th></tr></thead><tbody id="evidenceRows"></tbody></table></div></article>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

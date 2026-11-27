@@ -1,0 +1,36 @@
+{
+  "provenance": "not_run",
+  "successful_recovery_rate_percent": null,
+  "scenarios": [
+    {
+      "id": "FS-1",
+      "title": "Forecast error causing under-provisioning",
+      "status": "NOT RUN",
+      "observation": "Run the fault campaign to generate measured evidence."
+    },
+    {
+      "id": "FS-2",
+      "title": "Scaling lag and cold-start pressure",
+      "status": "NOT RUN",
+      "observation": "Run the fault campaign to generate measured evidence."
+    },
+    {
+      "id": "FS-3",
+      "title": "Out-of-distribution synthetic load",
+      "status": "NOT RUN",
+      "observation": "Run the fault campaign to generate measured evidence."
+    },
+    {
+      "id": "FS-4",
+      "title": "Predictive-path / dependency outage",
+      "status": "NOT RUN",
+      "observation": "Run the fault campaign to generate measured evidence."
+    },
+    {
+      "id": "FS-5",
+      "title": "Configuration drift detection and recovery",
+      "status": "NOT RUN",
+      "observation": "Run the fault campaign to generate measured evidence."
+    }
+  ]
+}

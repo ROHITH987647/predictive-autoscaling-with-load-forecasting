@@ -1,0 +1,11 @@
+server:
+  persistentVolume:
+    enabled: false
+
+  global:
+    scrape_interval: 5s
+    evaluation_interval: 5s
+
+configmapReload:
+  prometheus:
+    enabled: false
